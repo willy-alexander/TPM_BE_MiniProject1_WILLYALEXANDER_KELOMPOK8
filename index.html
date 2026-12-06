@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TitipWill</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>TitipWill</h1>
+    <p>Catatan pesanan jasa titip (jastip)</p>
+  </header>
+
+  <main class="container">
+
+  <section class="card">
+  <h2>Form pesanan</h2>
+  <form id="order-form" novalidate>
+    <div class="field">
+      <label for="customer">Nama pemesan</label>
+      <input type="text" id="customer" />
+      <span class="error" id="error-customer"></span>
+    </div>
+
+    <div class="field">
+      <label for="item">Nama barang</label>
+      <input type="text" id="item" />
+      <span class="error" id="error-item"></span>
+    </div>
+
+    <div class="field">
+      <label for="origin">Dibeli dari</label>
+      <select id="origin">
+        <option value="">-- Pilih --</option>
+        <option value="Tokyo">Tokyo</option>
+        <option value="Seoul">Seoul</option>
+        <option value="Singapura">Singapura</option>
+      </select>
+      <span class="error" id="error-origin"></span>
+    </div>
+
+    <div class="field">
+      <label for="qty">Jumlah</label>
+      <input type="number" id="qty" min="1" />
+      <span class="error" id="error-qty"></span>
+    </div>
+
+    <div class="check">
+      <input type="checkbox" id="simulate-error" />
+      <label for="simulate-error">Simulasikan error</label>
+    </div>
+
+    <div class="actions">
+    <button type="submit" id="submit-btn">Tambah</button>
+    <button type="button" id="cancel-btn" hidden>Batal</button>
+    </div>
+  </form>
+  </section>
+
+  <p id="message"></p>
+
+  <section class="card">
+  <h2>Daftar pesanan</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Pemesan</th>
+        <th>Barang</th>
+        <th>Asal</th>
+        <th>Jumlah</th>
+        <th>Aksi</th>
+      </tr>
+    </thead>
+    <tbody id="order-body"></tbody>
+  </table>
+  </div>
+  </section>
+  </main>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
